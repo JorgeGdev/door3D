@@ -28,11 +28,17 @@ export default function PreviewCanvas({
     >
       <color attach="background" args={['#ffffff']} />
 
-      <ambientLight intensity={0.22} />
+      <ambientLight intensity={0.3} />
+      <hemisphereLight
+        intensity={0.34}
+        color="#ffffff"
+        groundColor="#dfe7f1"
+      />
+      <directionalLight position={[0.4, 1.9, 7]} intensity={0.95} />
       <directionalLight
         castShadow
         position={[4.8, 6.3, 5.4]}
-        intensity={1.35}
+        intensity={1.2}
         shadow-mapSize-width={2048}
         shadow-mapSize-height={2048}
         shadow-bias={-0.00005}
@@ -41,6 +47,13 @@ export default function PreviewCanvas({
       <directionalLight position={[0, 3.5, -4.5]} intensity={0.36} />
 
       <Environment resolution={256}>
+        <Lightformer
+          form="rect"
+          intensity={4.8}
+          color="#ffffff"
+          position={[0, 1.8, 6.4]}
+          scale={[9.5, 3.6, 1]}
+        />
         <Lightformer
           form="rect"
           intensity={5.6}
@@ -66,7 +79,7 @@ export default function PreviewCanvas({
         />
       </Environment>
 
-      <Bounds fit clip observe margin={0.93}>
+      <Bounds fit clip observe margin={1.02}>
         <Center>
           <group>
             <SimpleDoor

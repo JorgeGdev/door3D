@@ -158,6 +158,34 @@ npm run lint
 - `preview` - Serve production build locally
 - `lint` - Run ESLint checks
 
+## Deploy to Vercel
+
+This repository is deployment-ready for Vercel with `vercel.json` configured.
+
+### Option A: Deploy from GitHub (recommended)
+
+1. Push your latest changes to GitHub.
+2. In Vercel, click **Add New Project**.
+3. Import this GitHub repository.
+4. Keep the detected settings (Vite + `npm run build` + output `dist`).
+5. Click **Deploy**.
+
+### Option B: Deploy with Vercel CLI
+
+```bash
+npm i -g vercel
+vercel login
+vercel
+vercel --prod
+```
+
+### Build settings used by Vercel
+
+- Install command: `npm install`
+- Build command: `npm run build`
+- Output directory: `dist`
+- Node.js: `>=20`
+
 ## Customization guide
 
 ### Add a new handle model
